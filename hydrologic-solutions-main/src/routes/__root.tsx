@@ -90,11 +90,11 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "tr_TR" },
       { property: "og:site_name", content: "KGS Danışmanlık ve Mühendislik" },
-      { property: "og:url", content: "https://kgsdanismanlik.com.tr/" },
+      { property: "og:url", content: "https://www.kgsdanismanlik.com.tr/" },
     ],
     links: [
       { rel: "icon", href: "/favicon.ico" },
-       { rel: "canonical", href: "https://kgsdanismanlik.com.tr/" },
+       { rel: "canonical", href: "https://www.kgsdanismanlik.com.tr/" },
       { rel: "stylesheet", href: appCss },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
