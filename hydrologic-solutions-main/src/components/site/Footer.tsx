@@ -13,13 +13,13 @@ export function Footer() {
           © {new Date().getFullYear()} {t("footer.copyright")} {/* 🎯 Çevrildi */}
         </p>
         <div className="flex gap-6 text-xs uppercase tracking-widest text-muted-foreground">
-          <a href="#about" className="hover:text-foreground">
+          <a href="/#about" className="hover:text-foreground">
             {t("nav.about")} {/* 🎯 Mevcut nav çevirisini kullandık */}
           </a>
-          <a href="#services" className="hover:text-foreground">
+          <a href="/#services" className="hover:text-foreground">
             {t("footer.services")} {/* 🎯 Çevrildi */}
           </a>
-          <a href="#contact" className="hover:text-foreground">
+          <a href="/#contact" className="hover:text-foreground">
             {t("nav.contact")} {/* 🎯 Mevcut nav çevirisini kullandık */}
           </a>
         </div>

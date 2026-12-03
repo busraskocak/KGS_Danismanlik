@@ -1,6 +1,47 @@
 import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createIsomorphicFn } from "@tanstack/react-start";
+import { getRequestHost } from "@tanstack/react-start/server";
 
 export type Lang = "tr" | "en";
+
+// www.kgsconsulting.com.tr -> İngilizce, www.kgsdanismanlik.com.tr (ve diğer tüm domainler) -> Türkçe.
+// Hem SSR (getRequestHost) hem client (location.hostname) tarafında aynı kuralı kullanır ki
+// hydration sırasında Türkçe/İngilizce arasında "flash" olmasın.
+const ENGLISH_HOSTNAME_MARKER = "kgsconsulting";
+
+const getHostname = createIsomorphicFn()
+  .server(() => {
+    try {
+      return getRequestHost();
+    } catch {
+      return "";
+    }
+  })
+  .client(() => window.location.hostname);
+
+export function resolveDefaultLang(): Lang {
+  return getHostname().includes(ENGLISH_HOSTNAME_MARKER) ? "en" : "tr";
+}
+
+export const SITE_TR_URL = "https://www.kgsdanismanlik.com.tr/";
+export const SITE_EN_URL = "https://www.kgsconsulting.com.tr/";
+
+export const SEO_COPY = {
+  tr: {
+    title: "KGS Danışmanlık ve Mühendislik",
+    description:
+      "Hidrojeolojik Etüt Raporları, Maden Hidrojeolojisi, Yeraltısuyu Nümerik Modellemesi ve CBS Uygulamaları.",
+    locale: "tr_TR",
+    url: SITE_TR_URL,
+  },
+  en: {
+    title: "KGS Consulting & Engineering",
+    description:
+      "Hydrogeological Survey Reports, Mine Hydrogeology, Groundwater Numerical Modeling and GIS Applications.",
+    locale: "en_US",
+    url: SITE_EN_URL,
+  },
+} as const;
 
 // Dict tipini dinamik dize (string) kabul edecek şekilde esnettik ki uzun paragraflarda TypeScript hata vermesin
 type Dict = Record<string, { tr: string; en: string }>;
@@ -57,6 +98,7 @@ export const dict: Dict = {
   // --- SERVICES (HİZMETLERİMİZ) ÇEVİRİLERİ ---
   "services.badge": { tr: "Hizmetlerimiz", en: "Our Services" },
   "services.title": { tr: "Uzmanlık Alanlarımız", en: "Areas of Expertise" },
+  "services.catalogButton": { tr: "Kataloğumuzu İndirin", en: "Download Our Catalog" },
   
   // Hizmet 1: Hidrojeolojik Etüt & Değerlendirme
   "services.s1.title": { tr: "Hidrojeolojik Etüt & Değerlendirme", en: "Hydrogeological Survey & Evaluation" },
@@ -119,6 +161,42 @@ export const dict: Dict = {
   "services.s6.f5": { tr: "İzotop hidrolojisi çalışmaları", en: "Isotope hydrology implementations" },
   "services.s6.f6": { tr: "Yeraltısuyu seviye izleme", en: "Groundwater level monitoring networks" },
   "services.s6.f7": { tr: "Teknik raporlama ve proje danışmanlığı", en: "Technical reporting and senior project consultancy" },
+
+  // --- HİZMET DETAY SAYFALARI UZUN İÇERİK METİNLERİ ---
+  "services.s1.content": {
+    tr: "Yeraltısuyu sistemlerinin karakterizasyonu ve sürdürülebilir yönetimi, doğru ve güvenilir bir hidrojeolojik etüt sürecinden geçer. KGS olarak sahada hidrosensus (kuyu-kaynak envanteri) çalışmalarıyla başlayıp su kimyası ve izotop hidrolojisi analizleriyle devam eden bütüncül bir yaklaşım sunuyoruz. Akifer karakterizasyonu, yeraltısuyu potansiyeli ve su bütçesi hesaplamalarıyla projenizin su kaynağı altyapısını bilimsel verilere dayandırırız. Hidrojeolojik risk-hassasiyet analizleri ve havza bazlı çalışmalarla hem mevcut durumu ortaya koyar hem de ÇED ve izin süreçlerinde ihtiyaç duyulan teknik raporları uluslararası standartlarda hazırlarız.",
+    en: "Characterizing and sustainably managing groundwater systems starts with an accurate, defensible hydrogeological survey. At KGS we begin in the field with hydrosensus (well-spring inventory) studies and continue with water chemistry and isotope hydrology analyses for a holistic approach. Aquifer characterization, groundwater potential assessments and water budget calculations ground your project's water resource infrastructure in scientific data. Hydrogeological risk-sensitivity analyses and basin-scale studies establish the current state of the system while producing the technical reports required for EIA and licensing processes to international standards.",
+  },
+  "services.s2.content": {
+    tr: "Kompleks yeraltısuyu sistemlerini anlamak için sahadan toplanan veriyi bilimsel temelli sayısal modellere dönüştürüyoruz. Nümerik yeraltısuyu akım modellemesi ve kirletici taşınım modellemesi ile sistemin bugünkü davranışını simüle eder, gelecek projeksiyonu senaryo analizleriyle farklı işletme ve iklim koşulları altında ne olacağını öngörürüz. İklim değişikliğinin yeraltısuyu kaynakları üzerindeki etkilerini değerlendirerek projenizin uzun vadeli risklerini ortaya koyarız. Tüm bu modelleme ve senaryo sonuçlarını, yatırım ve işletme kararlarınızı destekleyecek somut karar destek raporlarına dönüştürürüz.",
+    en: "To understand complex groundwater systems, we translate field-collected data into science-based numerical models. Numerical groundwater flow modeling and contaminant transport modeling simulate the system's current behavior, while future projection scenario analyses forecast outcomes under different operating and climate conditions. We assess the impact of climate change on groundwater resources to surface your project's long-term risks. All modeling and scenario results are translated into concrete decision-support reports that back your investment and operating decisions.",
+  },
+  "services.s3.content": {
+    tr: "Madencilik ve tünel projelerinde yeraltısuyu, doğru yönetilmediğinde hem iş güvenliği hem de proje takvimi açısından en kritik risk kaynaklarından biridir. Maden susuzlaştırma (dewatering) tasarımından şev ve kazı hidrojeolojisine, drenaj sistemlerinin tasarımından ÇED kapsamındaki hidrojeolojik değerlendirmelere kadar sahanın tüm yaşam döngüsünü kapsayan mühendislik çözümleri sunuyoruz. 3B katı model ve nümerik yeraltısuyu model çalışmalarıyla sahanın hidrojeolojik davranışını önceden öngörür, yeraltısuyu kontrolü ve yönetimi stratejilerini buna göre kurgularız. Maden kapama sürecindeki yeraltısuyu yönetimini de kapsayan bu yaklaşım, işletme süresince ve sonrasında sürdürülebilir, güvenli bir saha yönetimi sağlar.",
+    en: "In mining and tunneling projects, poorly managed groundwater is one of the most critical risks to both site safety and project schedule. We offer engineering solutions covering the site's entire lifecycle, from mine dewatering system design and slope/excavation hydrogeology to drainage system design and hydrogeological assessments within EIA scope. 3D solid modeling and numerical groundwater studies let us anticipate the site's hydrogeological behavior in advance and shape groundwater control and management strategies accordingly. This approach, which also covers groundwater management during mine closure, ensures sustainable and safe site management throughout operation and beyond.",
+  },
+  "services.s4.content": {
+    tr: "Su kaynaklarının korunması, hem içme suyu güvenliği hem de ekosistem sürdürülebilirliği için vazgeçilmezdir. İçme suyu koruma alanlarının belirlenmesinden kaynak, göl ve gölet koruma çalışmalarına kadar, su kaynaklarınızı ulusal ve uluslararası standartlarda planlıyoruz. Yeraltısuyu koruma stratejileri ve su kaynakları potansiyel-tüketim değerlendirmeleriyle kaynağın mevcut durumunu ve gelecekteki kapasitesini birlikte ele alırız. Bu çalışmaların çıktısı, idarenizin veya işletmenizin doğrudan uygulayabileceği somut koruma alanı yönetim planlarıdır.",
+    en: "Protecting water resources is essential for both drinking water safety and ecosystem sustainability. From delineating drinking water protection zones to protection studies for springs, lakes and ponds, we plan your water resources to national and international standards. Groundwater protection strategies and water resource potential-versus-consumption assessments let us address the resource's current state and future capacity together. The output of this work is a concrete protection zone management action plan your authority or operation can put directly into practice.",
+  },
+  "services.s5.content": {
+    tr: "Mühendislik kararlarının arkasında güvenilir, mekânsal olarak doğrulanmış veri olmalıdır. Coğrafi Bilgi Sistemleri (CBS) tabanlı analizlerimizi jeolojik ve hidrojeolojik haritalama, uzaktan algılama destekli analizler ve jeoistatistiksel yöntemlerle birleştirerek projenize özel, profesyonel hidrojeolojik veri tabanları oluşturuyoruz. Bu altyapı, saha verinizin zaman içinde tutarlı şekilde güncellenmesini ve farklı disiplinlerle (jeoloji, çevre, maden mühendisliği) kolayca paylaşılmasını sağlar. Sonuç olarak karar vericilerinize, varsayıma değil veriye dayanan güvenilir bir karar destek altyapısı sunarız.",
+    en: "Engineering decisions need reliable, spatially verified data behind them. We combine Geographic Information Systems (GIS) based analyses with geological and hydrogeological mapping, remote sensing integrated spatial analyses and geostatistical methods to build professional hydrogeological databases tailored to your project. This infrastructure keeps your field data consistently updated over time and easily shareable across disciplines (geology, environment, mining engineering). The result is a decision-support infrastructure for your stakeholders that is grounded in data, not assumption.",
+  },
+  "services.s6.content": {
+    tr: "Ofiste hazırlanan en iyi analiz bile sahada doğrulanmadan değerini tam olarak göstermez. Akifer ve pompa testlerinden boya (tracer) deneylerine, hidrojeokimyasal değerlendirmelerden izotop hidrolojisi uygulamalarına kadar, projenizin planlama, uygulama ve izleme aşamalarının her birinde sahadayız. Yeraltısuyu seviye izleme ağları kurarak sistemin zaman içindeki davranışını takip eder, bulgularımızı teknik raporlara ve kıdemli proje danışmanlığına dönüştürürüz. Bu sayede projeniz, sahadan doğrulanmış verilerle desteklenen güvenilir bir teknik zemine oturur.",
+    en: "Even the best office-based analysis only proves its worth once verified in the field. From aquifer and pumping tests to dye (tracer) tracing tests, hydrogeochemical evaluations and isotope hydrology implementations, we are on site at every stage of your project's planning, implementation and monitoring. We set up groundwater level monitoring networks to track the system's behavior over time and translate our findings into technical reports and senior project consultancy. This gives your project a reliable technical foundation backed by field-verified data.",
+  },
+
+  "services.detail.scope": { tr: "Kapsam", en: "Scope" },
+  "services.detail.back": { tr: "Tüm Hizmetler", en: "All Services" },
+  "services.detail.ctaTitle": { tr: "Projeniz için görüşelim", en: "Let's talk about your project" },
+  "services.detail.ctaDesc": {
+    tr: "Bu hizmet kapsamında saha koşullarınıza özel bir değerlendirme için bizimle iletişime geçin.",
+    en: "Get in touch for an assessment tailored to your site conditions within the scope of this service.",
+  },
+  "services.detail.ctaButton": { tr: "Bize Ulaşın", en: "Contact Us" },
+  "services.detail.otherTitle": { tr: "Diğer Hizmetlerimiz", en: "Other Services" },
 
   // --- ABOUT (HAKKIMIZDA) ÇEVİRİLERİ ---
   "about.badge": { 
@@ -259,7 +337,7 @@ type Ctx = { lang: Lang; setLang: (l: Lang) => void; t: (k: keyof typeof dict | 
 const LangCtx = createContext<Ctx | null>(null);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-  const [lang, setLangState] = useState<Lang>("tr");
+  const [lang, setLangState] = useState<Lang>(() => resolveDefaultLang());
 
   useEffect(() => {
     const saved = (typeof window !== "undefined" && (localStorage.getItem("lang") as Lang)) || null;

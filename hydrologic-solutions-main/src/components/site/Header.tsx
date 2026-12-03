@@ -17,12 +17,12 @@ export function Header() {
   const { lang, setLang, t } = useLang();
 
   const links: LinkItem[] = [
-    { href: "#home", label: t("nav.home") },
-    { href: "#about", label: t("nav.about") },
-    { href: "#services", label: t("nav.services") },
-    { href: "#references", label: t("nav.projects") },
-    { href: "#coverage", label: t("nav.coverage") },
-    { href: "#contact", label: t("nav.contact") },
+    { href: "/#home", label: t("nav.home") },
+    { href: "/#about", label: t("nav.about") },
+    { href: "/#services", label: t("nav.services") },
+    { href: "/#references", label: t("nav.projects") },
+    { href: "/#coverage", label: t("nav.coverage") },
+    { href: "/#contact", label: t("nav.contact") },
   ];
 
   useEffect(() => {
@@ -42,7 +42,7 @@ export function Header() {
       <div className="w-full flex items-center justify-between px-6 py-1 md:px-12">
         
         {/* 1. TAM SOL TARAF: LOGO ALANI */}
-        <a href="#home" className="group flex items-center transition-transform hover:scale-[1.02]">
+        <a href="/#home" className="group flex items-center transition-transform hover:scale-[1.02]">
           <span className="flex items-center justify-center">
           <img
   src={logoDark}

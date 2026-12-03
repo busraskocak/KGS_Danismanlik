@@ -2,7 +2,6 @@ import { useLang } from "@/lib/i18n";
 import hmtLogo from "@/assets/HMT.png";
 import preusLogo from "@/assets/preusbw.png";
 import fonteviaLogo from "@/assets/Fontevia.png";
-import hidrowellLogo from "@/assets/hidrowell.png";
 import jetaLogo from "@/assets/Jeta.png";
 import geodesLogo from "@/assets/GEODES1.png";
 
@@ -25,12 +24,6 @@ const references = [
     name: "Fontevia Danışmanlık ve Mühendislik",
     url: "https://fontevia.com/fontevia",
     logo: fonteviaLogo,
-  },
-  {
-    category: "Hidrojeolojik Etütler ve Maden Hidrojeolojisi",
-    name: "Hidrowell Mühendislik",
-    url: "https://www.hidrowell.com.tr/",
-    logo: hidrowellLogo,
   },
   {
     category: "Jeoteknik",
@@ -122,7 +115,7 @@ export function Projects() {
               {t("projects.cat2")}
             </h3>
 
-            <div className="mx-auto grid w-full max-w-5xl gap-8 md:grid-cols-3">
+            <div className="mx-auto flex w-full max-w-5xl flex-wrap justify-center gap-8">
               {hydroRefs.map((ref) => (
                 <PartnerCard key={ref.name} refItem={ref} />
               ))}

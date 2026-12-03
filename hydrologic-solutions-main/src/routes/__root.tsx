@@ -10,6 +10,7 @@ import {
 import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
+import { resolveDefaultLang, SEO_COPY, SITE_TR_URL, SITE_EN_URL } from "@/lib/i18n";
 
 function NotFoundComponent() {
   return (
@@ -69,41 +70,41 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
-      { charSet: "utf-8" },
-      { name: "viewport", content: "width=device-width, initial-scale=1" },
-     { title: "KGS Danışmanlık ve Mühendislik" },
-      {
-        name: "description",
-        content:
-          "Hidrojeolojik Etüt Raporları, Maden Hidrojeolojisi, Yeraltısuyu Nümerik Modellemesi ve CBS Uygulamaları.",
-      },
-      { name: "author", content: "KGS Danışmanlık ve Mühendislik" },
-      { name: "robots", content: "index, follow" },
-      { property: "og:title", content: "KGS Danışmanlık ve Mühendislik" },
-      {
-        property: "og:description",
-        content:
-          "Hidrojeolojik Etüt Raporları, Maden Hidrojeolojisi, Yeraltısuyu Nümerik Modellemesi ve CBS Uygulamaları.",
-      },
-      { property: "og:type", content: "website" },
-      { property: "og:locale", content: "tr_TR" },
-      { property: "og:site_name", content: "KGS Danışmanlık ve Mühendislik" },
-      { property: "og:url", content: "https://www.kgsdanismanlik.com.tr/" },
-    ],
-    links: [
-      { rel: "icon", href: "/favicon.ico" },
-       { rel: "canonical", href: "https://www.kgsdanismanlik.com.tr/" },
-      { rel: "stylesheet", href: appCss },
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      {
-        rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@300;400;500;600&display=swap",
-      },
-    ],
-  }),
+  head: () => {
+    const lang = resolveDefaultLang();
+    const copy = SEO_COPY[lang];
+
+    return {
+      meta: [
+        { charSet: "utf-8" },
+        { name: "viewport", content: "width=device-width, initial-scale=1" },
+        { title: copy.title },
+        { name: "description", content: copy.description },
+        { name: "author", content: "KGS Danışmanlık ve Mühendislik" },
+        { name: "robots", content: "index, follow" },
+        { property: "og:title", content: copy.title },
+        { property: "og:description", content: copy.description },
+        { property: "og:type", content: "website" },
+        { property: "og:locale", content: copy.locale },
+        { property: "og:site_name", content: copy.title },
+        { property: "og:url", content: copy.url },
+      ],
+      links: [
+        { rel: "icon", href: "/favicon.ico" },
+        { rel: "canonical", href: copy.url },
+        { rel: "alternate", hrefLang: "tr", href: SITE_TR_URL },
+        { rel: "alternate", hrefLang: "en", href: SITE_EN_URL },
+        { rel: "alternate", hrefLang: "x-default", href: SITE_TR_URL },
+        { rel: "stylesheet", href: appCss },
+        { rel: "preconnect", href: "https://fonts.googleapis.com" },
+        { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
+        {
+          rel: "stylesheet",
+          href: "https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500;1,600;1,700&family=Arimo:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap",
+        },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
@@ -112,7 +113,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
 
 function RootShell({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="tr" className="dark">
+    <html lang={resolveDefaultLang()} className="dark">
       <head>
         <HeadContent />
         <script

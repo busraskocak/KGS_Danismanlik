@@ -15,9 +15,9 @@ export function About() {
           loop
           muted
           playsInline
-          className="h-full w-full object-cover opacity-80"
+          className="h-full w-full object-cover"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/85 via-black/65 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/60 via-black/40 to-black/20" />
       </div>
 
       {/* 📝 2. YAN YANA İKİ SÜTUNLU YAZI ALANI */}
